@@ -49,6 +49,38 @@ online play (the rollback state hooks for the Soggy Pigeon app are in progress).
 the first and second games have their sounds replayed on a second sound chip; they are wired and
 verified in the engine, and listening for them is the last sound to check.
 
+## Install on Batocera (0.0.1)
+
+One Windows PC, one Batocera box, your own game disc.
+
+1. **Download** `Hyper-Street-Fighter-Alpha-0.0.1-Batocera.exe` from
+   [Releases](../../releases) and run it on a Windows 11 (x64) PC. Everything the build needs
+   travels inside the installer; nothing is downloaded at install time.
+2. **Point it at your own dumped disc** when asked: *Street Fighter Alpha Anthology* (USA,
+   SLUS-21317), as an `.iso`. The installer carries no game code and no game data: the game's data
+   is read out of **your** dump, the game's 68000 code is translated from it, and the Linux binary
+   is compiled on the spot.
+3. **Wait** — about half an hour (a ROM read-out of a few minutes, a translation pass, then a
+   ~25-minute compile). The Installing page says where it is; a log (`install-build.log`) lands
+   beside the result, and if anything fails everything is kept and running the installer again
+   retries.
+4. **Copy the finished folder** — `Hyper Street Fighter Alpha v0.01` — to the Batocera box's
+   `roms/ports/` (the network share `\BATOCERA\shareoms\ports\`, or `scp`), then in
+   EmulationStation: *Main menu → GAME SETTINGS → UPDATE GAMELISTS* (or just restart), and open
+   **Ports → Hyper Street Fighter Alpha v0.01**.
+
+**Playing:** Coin = Select, Start = Start. The port's own menu — training mode, the dummy options,
+every aid — opens with **L3** (left stick click) during a fight. Exit with **Hotkey + Start**.
+
+**You need:** a Windows 11 x64 PC with ~20 GB free while building; your own disc dump; a Batocera
+x86_64 box (v40 or newer) with about 1 GB free in `roms/ports/`. One pad for training; two for
+VERSUS.
+
+**What the installer is:** tools only — a compiler, the port's sources, and a builder that reads
+your disc. The game is never downloaded and never shipped by anyone but you. The game-data builder
+is the public [Rickow/HSFA](https://github.com/Rickow/HSFA) project, pinned to the state this port
+is verified against (plus its voice-replay table).
+
 ## Legal note
 
 No game code, art, music or data from the original disc is here, and none is added by this page.
