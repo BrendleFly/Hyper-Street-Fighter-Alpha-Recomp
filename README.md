@@ -15,12 +15,11 @@ the HSFA game added to it, and it recompiles the 68000 program that
 [Rickow's HSFA](https://github.com/Rickow/HSFA) builds from the disc. Neither of those two, nor this
 repo's source, is in this repository.
 
-## Status (2026-12-17)
+## Status (2026-12-23)
 
-The game plays offline on Windows and Linux (via the
-[Soggy Pigeon](https://github.com/BrendleFly/Soggy-Pigeon) app, which finds and launches it), and
-the scripted sweeps are all against the arcade board's own behaviour, checked frame by frame with a
-cycle-exact emulator of the same board (FBNeo's core) on our own data:
+The game plays offline on Windows and Linux, and the scripted sweeps are all against the arcade
+board's own behaviour, checked frame by frame with a cycle-exact emulator of the same board
+(FBNeo's core) on our own data:
 
 - Training mode plays with a pad: sound effects, a full match, characters drawn correctly. The
   dragon-punch freeze is fixed (the port's widescreen rewrites are gone: one of them returned inside
@@ -43,38 +42,52 @@ cycle-exact emulator of the same board (FBNeo's core) on our own data:
   select tune fades out over two seconds, and every music fade lasts two seconds at most.
 - Rollback integrity is proven offline: a run with late, guessed inputs hashes frame-for-frame
   identical to a run with all inputs on time, and deterministic states round-trip bit-for-bit.
+- 0.0.2: the dummy's GUARD and PLAYED-BY-THE-GAME training aids work; the mouse cursor is hidden;
+  the game window carries its own icon; custom music can replace the game's soundtrack (see
+  *Your own music* below); menu choices and the board's save data persist with the port folder;
+  and the build is behaviour-identical while roughly twice as fast (link-time and profile-guided
+  optimization, hash-gated). It runs on a quad-Atom 1.33 GHz tablet as well as on a desktop.
 
-Still not done: the in-game menu's extra features, some of the cast, the music check by ear, and
-online play (the rollback state hooks for the Soggy Pigeon app are in progress). The characters of
-the first and second games have their sounds replayed on a second sound chip; they are wired and
-verified in the engine, and listening for them is the last sound to check.
+Still not done: the training dummy's blocking of *high* attacks, some of the cast, the music check
+by ear, and online play (the rollback state hooks for the Soggy Pigeon app are in progress).
 
-## Install on Batocera (0.0.1)
+## Install (0.0.2)
 
-One Windows PC, one Batocera box, your own game disc.
+One Windows PC and your own game disc — then either a Batocera box, or the same PC to play on.
+One installer serves both.
 
-1. **Download** `Hyper-Street-Fighter-Alpha-0.0.1-Batocera.exe` from
-   [Releases](../../releases) and run it on a Windows 11 (x64) PC. Everything the build needs
-   travels inside the installer; nothing is downloaded at install time.
-2. **Point it at your own dumped disc** when asked: *Street Fighter Alpha Anthology* (USA,
+1. **Download** `HSFA-Recomp-U-0.0.2-Windows-x64.exe` from [Releases](../../releases) and run it on
+   a Windows 11 (x64) PC. Everything the build needs travels inside the installer; nothing is
+   downloaded at install time.
+2. **Choose where you'll play** on the first page: *For Batocera* (a port folder to copy to the
+   Batocera box) or *For this PC* (a folder that plays right there on Windows). The game is built
+   from your own disc dump either way; only the finished binary and folder differ.
+3. **Point it at your own dumped disc** when asked: *Street Fighter Alpha Anthology* (USA,
    SLUS-21317), as an `.iso`. The installer carries no game code and no game data: the game's data
-   is read out of **your** dump, the game's 68000 code is translated from it, and the Linux binary
-   is compiled on the spot.
-3. **Wait** — about half an hour (a ROM read-out of a few minutes, a translation pass, then a
+   is read out of **your** dump, the game's 68000 code is translated from it, and the binary is
+   compiled on the spot.
+4. **Wait** — about half an hour (a ROM read-out of a few minutes, a translation pass, then a
    ~25-minute compile). The Installing page says where it is; a log (`install-build.log`) lands
    beside the result, and if anything fails everything is kept and running the installer again
    retries.
-4. **Copy the finished folder** — `Hyper Street Fighter Alpha v0.01` — to the Batocera box's
-   `roms/ports/` (the network share `\BATOCERA\shareoms\ports\`, or `scp`), then in
+5. **For Batocera:** copy the finished folder — `Hyper Street Fighter Alpha` — to the Batocera
+   box's `roms/ports/` (the network share `\\BATOCERA\share\roms\ports\`, or `scp`), then in
    EmulationStation: *Main menu → GAME SETTINGS → UPDATE GAMELISTS* (or just restart), and open
-   **Ports → Hyper Street Fighter Alpha v0.01**.
+   **Ports → Hyper Street Fighter Alpha**.
+   **For this PC:** double-click `Hyper Street Fighter Alpha.bat` in the finished folder (or make
+   a shortcut to it). Alt+Enter toggles windowed.
 
 **Playing:** Coin = Select, Start = Start. The port's own menu — training mode, the dummy options,
-every aid — opens with **L3** (left stick click) during a fight. Exit with **Hotkey + Start**.
+every aid — opens with **L3** (left stick click) during a fight. On Batocera, exit with
+**Hotkey + Start**; on Windows, close the window or use the menu's exit.
 
-**You need:** a Windows 11 x64 PC with ~20 GB free while building; your own disc dump; a Batocera
-x86_64 box (v40 or newer) with about 1 GB free in `roms/ports/`. One pad for training; two for
-VERSUS.
+**Your own music:** put audio files (Ogg, FLAC, MP3, WAV) into the port folder's `soundtrack/`
+folder — either named for the game's songs (replaces just those songs) or any other names
+(replaces all the music, as a playlist). Switch *Custom soundtrack* on in the port's L3 menu.
+
+**You need:** a Windows 11 x64 PC with ~20 GB free while building; your own disc dump. For the
+Batocera target: a Batocera x86_64 box (v40 or newer) with about 1 GB free in `roms/ports/`. One
+pad for training; two for VERSUS.
 
 **What the installer is:** tools only — a compiler, the port's sources, and a builder that reads
 your disc. The game is never downloaded and never shipped by anyone but you. The game-data builder
