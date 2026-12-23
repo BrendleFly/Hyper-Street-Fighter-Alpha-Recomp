@@ -43,20 +43,22 @@ board's own behaviour, checked frame by frame with a cycle-exact emulator of the
 - Rollback integrity is proven offline: a run with late, guessed inputs hashes frame-for-frame
   identical to a run with all inputs on time, and deterministic states round-trip bit-for-bit.
 - 0.0.2: the dummy's GUARD and PLAYED-BY-THE-GAME training aids work; the mouse cursor is hidden;
-  the game window carries its own icon; custom music can replace the game's soundtrack (see
-  *Your own music* below); menu choices and the board's save data persist with the port folder;
-  and the build is behaviour-identical while roughly twice as fast (link-time and profile-guided
-  optimization, hash-gated). It runs on a quad-Atom 1.33 GHz tablet as well as on a desktop.
+  the game window carries its own icon; the build is behaviour-identical while roughly twice as
+  fast (compiler choice, hash-gated). It runs on a quad-Atom 1.33 GHz tablet as well as on a
+  desktop.
+- 0.0.3: the port's own menu is switched off while its options are being finished — no key, button
+  or hotkey opens it, and the game itself is unchanged (frame-hash-identical). The menu returns in
+  a later version, with every option working.
 
-Still not done: the training dummy's blocking of *high* attacks, some of the cast, the music check
-by ear, and online play (the rollback state hooks for the Soggy Pigeon app are in progress).
+Still not done: the port menu's options (fixed before it comes back), the training dummy's
+blocking of *high* attacks, some of the cast, the music check by ear, and online play.
 
-## Install (0.0.2)
+## Install (0.0.3)
 
 One Windows PC and your own game disc — then either a Batocera box, or the same PC to play on.
 One installer serves both.
 
-1. **Download** `HSFA-Recomp-U-0.0.2-Windows-x64.exe` from [Releases](../../releases) and run it on
+1. **Download** `HSFA-Recomp-U-0.0.3-Windows-x64.exe` from [Releases](../../releases) and run it on
    a Windows 11 (x64) PC. Everything the build needs travels inside the installer; nothing is
    downloaded at install time.
 2. **Choose where you'll play** on the first page: *For Batocera* (a port folder to copy to the
@@ -77,13 +79,8 @@ One installer serves both.
    **For this PC:** double-click `Hyper Street Fighter Alpha.bat` in the finished folder (or make
    a shortcut to it). Alt+Enter toggles windowed.
 
-**Playing:** Coin = Select, Start = Start. The port's own menu — training mode, the dummy options,
-every aid — opens with **L3** (left stick click) during a fight. On Batocera, exit with
-**Hotkey + Start**; on Windows, close the window or use the menu's exit.
-
-**Your own music:** put audio files (Ogg, FLAC, MP3, WAV) into the port folder's `soundtrack/`
-folder — either named for the game's songs (replaces just those songs) or any other names
-(replaces all the music, as a playlist). Switch *Custom soundtrack* on in the port's L3 menu.
+**Playing:** Coin = Select, Start = Start. On Batocera, exit with **Hotkey + Start**; on Windows,
+close the window or quit through the game's own exit item.
 
 **You need:** a Windows 11 x64 PC with ~20 GB free while building; your own disc dump. For the
 Batocera target: a Batocera x86_64 box (v40 or newer) with about 1 GB free in `roms/ports/`. One
