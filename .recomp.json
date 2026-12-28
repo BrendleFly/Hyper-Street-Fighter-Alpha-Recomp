@@ -1,0 +1,32 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Street Fighter Alpha Anthology",
+  "wikidata": "Q3031803",
+  "system": "PS2",
+  "type": "recomp",
+  "toolchain": "cps2recomp",
+  "approach": "Static recompilation of the disc's embedded CPS2 board program (Hyper Street Fighter Alpha), built at install time from the player's own dump - no game code is distributed.",
+  "status": "released",
+  "targets": ["Windows", "Linux"],
+  "original": {
+    "region": "USA",
+    "serial": "SLUS-21317",
+    "sha1": "906b23e96a591d0bdc87201dacdef1ff7c875494",
+    "crc32": "16676C2C",
+    "size": 4698767360
+  },
+  "launchers": [
+    { "path": "HSFA-Recomp-U-0.0.3-Windows-x64.exe", "in": "release" }
+  ],
+  "maintainers": [
+    { "name": "BrendleFly" }
+  ],
+  "help": [
+    "Decoding arcade work-RAM offsets so more in-game menu options can be enabled",
+    "Batocera / Linux testing"
+  ],
+  "links": [
+    { "label": "Releases", "url": "https://github.com/BrendleFly/Hyper-Street-Fighter-Alpha-Recomp/releases" }
+  ],
+  "notes": "Windows installer asks for the player's own disc dump and builds the port folder; for Batocera, copy the produced folder into roms/ports/. The Redump-originated image of the same disc (CRC32 72CE7A78) also passes the installer's check. v0.0.3 ships with the port's own in-game toolkit menu disabled until its options are fixed; the game itself is fully playable."
+}
